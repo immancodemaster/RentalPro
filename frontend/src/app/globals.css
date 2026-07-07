@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ────────────────────────────────────────────────────────────────── */
+/* COLOR PALETTE - Premium 2025 Design System */
+/* ────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Primary */
+  --primary: #2563EB;
+  --primary-dark: #1E40AF;
+  --primary-light: #60A5FA;
+
+  /* Secondary */
+  --secondary: #4F46E5;
+
+  /* Accent */
+  --accent: #F59E0B;
+
+  /* Backgrounds */
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+
+  /* Text */
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --text-tertiary: #94A3B8;
+
+  /* Borders & Dividers */
+  --border: #E2E8F0;
+  --border-light: #F1F5F9;
+
+  /* Semantics */
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  --gradient-warm: linear-gradient(135deg, #F59E0B 0%, #EC4899 100%);
+  --gradient-cool: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+}
+
+* {
+  color-scheme: light;
+}
+
+/* ────────────────────────────────────────────────────────────────── */
+/* BASE STYLES */
+/* ────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  body {
+    @apply bg-[#F8FAFC] text-[#0F172A];
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.3px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  h1 { @apply text-3xl md:text-5xl font-bold; }
+  h2 { @apply text-2xl md:text-4xl font-bold; }
+  h3 { @apply text-xl md:text-2xl font-semibold; }
+  h4 { @apply text-lg md:text-xl font-semibold; }
+
+  /* Prevent zoom on mobile input focus */
+  @media (max-width: 768px) {
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────── */
+/* COMPONENTS */
+/* ────────────────────────────────────────────────────────────────── */
+
+@layer components {
+  /* ── BUTTONS ───────────────────────────────────────────────────── */
+  .btn {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300
+           cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed
+           min-h-12 md:min-h-10 flex items-center justify-center gap-2
+           relative overflow-hidden;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-[#2563EB] to-[#4F46E5] text-white
+           shadow-lg shadow-[#2563EB]/30 hover:shadow-xl hover:shadow-[#2563EB]/40
+           hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply btn bg-[#F8FAFC] text-[#0F172A] border-2 border-[#E2E8F0]
+           hover:border-[#2563EB] hover:bg-[#F0F4FF] transition-all;
+  }
+
+  .btn-accent {
+    @apply btn bg-gradient-to-r from-[#F59E0B] to-[#EC4899] text-white
+           shadow-lg shadow-[#F59E0B]/30 hover:shadow-xl hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-[#E2E8F0] text-[#0F172A]
+           hover:border-[#2563EB] hover:bg-[#F0F4FF];
+  }
+
+  /* ── CARDS ────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-2xl border border-[#E2E8F0] shadow-sm
+           hover:shadow-lg transition-all duration-300 overflow-hidden;
+  }
+
+  .card-elevated {
+    @apply card shadow-lg hover:shadow-2xl hover:border-[#2563EB];
+  }
+
+  /* ── INPUTS ───────────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-[#E2E8F0]
+           bg-white text-[#0F172A] placeholder-[#94A3B8]
+           focus:outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10
+           transition-all text-base;
+  }
+
+  .textarea-field {
+    @apply input-field resize-none min-h-[120px];
+  }
+
+  .label {
+    @apply block text-sm font-semibold text-[#0F172A] mb-3;
+  }
+
+  /* ── SECTIONS ──────────────────────────────────────────────────── */
+  .section {
+    @apply max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-16;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-[#0F172A] mb-3 md:mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-[#64748B] mb-8 md:mb-12 max-w-2xl;
+  }
+
+  /* ── BADGES ────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium
+           bg-[#F0F4FF] text-[#2563EB] border border-[#E2E8F0];
+  }
+
+  .badge-success {
+    @apply bg-[#F0FDF4] text-[#22C55E] border-[#22C55E]/20;
+  }
+
+  .badge-accent {
+    @apply bg-gradient-to-r from-[#F59E0B]/10 to-[#EC4899]/10
+           text-[#F59E0B] border-[#F59E0B]/20;
+  }
+
+  /* ── GRADIENT TEXT ───────────────────────────────────────────── */
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#2563EB] to-[#4F46E5] bg-clip-text text-transparent;
+  }
+
+  .text-gradient-warm {
+    @apply bg-gradient-to-r from-[#F59E0B] to-[#EC4899] bg-clip-text text-transparent;
+  }
+
+  /* ── GLASS EFFECT ──────────────────────────────────────────────── */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 rounded-2xl;
+  }
+
+  /* ── RESPONSIVE ────────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .section {
+      @apply px-4 py-6;
+    }
+
+    .btn {
+      @apply px-4 py-3 text-sm;
+    }
+
+    .input-field,
+    .textarea-field {
+      @apply px-4 py-3 text-base;
+    }
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────── */
+/* ANIMATIONS */
+/* ────────────────────────────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
